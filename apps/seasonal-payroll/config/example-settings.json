@@ -1,0 +1,74 @@
+{
+  "kind": "seasonal-payroll-settings",
+  "version": 1,
+  "org": {
+    "appName": "Example Inter-municipal Group",
+    "headerLines": [
+      "ROYAUME DU MAROC",
+      "MINISTÈRE DE L'INTÉRIEUR",
+      "PROVINCE EXEMPLE",
+      "GROUPEMENT DES COMMUNES",
+      "« EXEMPLE »"
+    ],
+    "city": "Ville",
+    "orgLong": "Groupement des Communes Exemple",
+    "orgShort": "Groupement des Communes Exemple",
+    "signatory": "Le Président du Groupement",
+    "letterSignatory": "LE PRÉSIDENT",
+    "contribSignatory": "LE PRÉSIDENT"
+  },
+  "letter": {
+    "title": "LETTRE D'ENGAGEMENT",
+    "paragraphs": [
+      "Dans le cadre de l'opération de recrutement du personnel occasionnel au {orgLong},",
+      "J'ai l'honneur de vous faire connaître que vous êtes {recrute} pour effectuer un travail déterminé.",
+      "Votre engagement est soumis aux règles et conditions fixées par la réglementation en vigueur.",
+      "Si vous acceptez ces conditions, je vous prie de bien vouloir vous présenter {muni} de la présente lettre au bureau du {orgShort} pour commencer votre travail le {date}.",
+      "Si vous ne répondez pas à cette convocation dans les délais précités, la présente lettre sera considérée comme nulle et non avenue.",
+      "Veuillez agréer, {civilite}, l'assurance de ma considération distinguée."
+    ],
+    "from": [
+      "Le Président du Groupement des Communes « EXEMPLE »"
+    ]
+  },
+  "etat": {
+    "title": "ÉTAT DES SOMMES DUES DE RÉMUNÉRATION PERÇUES PAR LA MAIN-D'ŒUVRE OCCASIONNELLE"
+  },
+  "contrib": {
+    "subtitle": "Personnel occasionnel"
+  },
+  "calc": {
+    "hoursPerDay": 8,
+    "maxDays": 22,
+    "pct": 6,
+    "factor": 2,
+    "rates": {
+      "2026": "17,92"
+    }
+  },
+  "budget": {
+    "salaries": {
+      "code": "00.00.00.00/00",
+      "label": "Salaires du personnel occasionnel"
+    },
+    "employer": {
+      "code": "00.00.00.00/00",
+      "label": "Participations patronales (R.C.A.R.)"
+    }
+  },
+  "gid": {
+    "salaryObject": "SALAIRE DU PERSONNEL OCCASIONNEL DU {from} AU {to}",
+    "empObject": "COTISATION SALARIALE AU PROFIT DE LA R.C.A.R. DU {from} AU {to}",
+    "erObject": "COTISATION PATRONALE AU PROFIT DE LA R.C.A.R. DU {from} AU {to}",
+    "rcarBeneficiary": "REGIME COLLECTIF D'ALLOCATIONS DE RETRAITES \"R C A R\"",
+    "expenseType": "SALAIRES ET INDEMNITES",
+    "subtypeSalary": "SALAIRE",
+    "subtypeContrib": "COTISATIONS SALARIALES ET PATRONALES"
+  },
+  "rcar": {
+    "denomination": "GROUPEMENT DES COMMUNES EXEMPLE",
+    "rib": "",
+    "adhesion": "",
+    "assets": {}
+  }
+}

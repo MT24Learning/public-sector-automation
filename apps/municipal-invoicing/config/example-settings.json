@@ -1,0 +1,86 @@
+{
+  "format": "municipal-invoicing-settings/1",
+  "organization": {
+    "latinName": "Example Inter-municipal Group",
+    "ar": {
+      "headerLines": [
+        "المملكة المغربية",
+        "وزارة الداخلية",
+        "عمالة إقليم المثال",
+        "مجموعة الجماعات المثال"
+      ],
+      "refSuffix": "م.ج.م.",
+      "city": "المدينة",
+      "sender": "رئيس مجموعة الجماعات المثال",
+      "subject": "جدول بتكلفة الخدمات التي تقدم لفائدة الجماعة."
+    },
+    "fr": {
+      "headerLines": [
+        "ROYAUME DU MAROC",
+        "MINISTERE DE L'INTERIEUR",
+        "PROVINCE EXEMPLE",
+        "GROUPEMENT DES COMMUNES"
+      ],
+      "shortName": "EXEMPLE",
+      "refSuffix": "G.C.E",
+      "city": "VILLE"
+    }
+  },
+  "service": {
+    "ar": "طمر النفايات",
+    "fr": "ENFOUISSEMENT DES DECHETS MENAGERS"
+  },
+  "pricing": {
+    "unitPriceHT": "100.00",
+    "vatPct": 20
+  },
+  "signatories": {
+    "president": {
+      "titleAr": "رئيس مجموعة الجماعات",
+      "nameAr": "الاسم الكامل",
+      "titleFr": "PRESIDENT DU GROUPEMENT",
+      "nameFr": "Full NAME"
+    },
+    "operator": {
+      "titleAr": "مدير الاستغلال بالشركة المفوض لها",
+      "nameAr": "الاسم الكامل",
+      "titleFr": "DIRECTEUR D'EXPLOITATION",
+      "nameFr": "Full NAME"
+    }
+  },
+  "recap": {
+    "ignoreColumns": []
+  },
+  "communes": [
+    {
+      "key": "COMMUNE A",
+      "ar": "الجماعة أ",
+      "fr": "COMMUNE A",
+      "french": true
+    },
+    {
+      "key": "COMMUNE B",
+      "ar": "الجماعة ب",
+      "fr": "COMMUNE B",
+      "french": false
+    },
+    {
+      "key": "COMMUNE C",
+      "ar": "الجماعة ج",
+      "fr": "COMMUNE C",
+      "french": false
+    },
+    {
+      "key": "COMMUNE D",
+      "ar": "الجماعة د",
+      "fr": "COMMUNE D",
+      "french": true
+    },
+    {
+      "key": "COMMUNE E",
+      "ar": "الجماعة هـ",
+      "fr": "COMMUNE E",
+      "french": false
+    }
+  ]
+}

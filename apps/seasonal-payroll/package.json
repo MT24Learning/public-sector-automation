@@ -1,0 +1,16 @@
+{
+  "name": "seasonal-payroll",
+  "version": "1.1.0",
+  "private": true,
+  "description": "Offline single-file app that prepares seasonal workers' payment dossiers for a Moroccan local authority, exact to the centime.",
+  "license": "MIT",
+  "author": "Mohammed Tahri (MT24Learning)",
+  "scripts": {
+    "build": "python3 build.py",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@pdf-lib/fontkit": "1.1.1",
+    "pdf-lib": "1.17.1"
+  }
+}

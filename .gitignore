@@ -1,0 +1,4 @@
+node_modules/
+# Real settings and work folders never belong in the repository
+*Settings*.json
+_data/

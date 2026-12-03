@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="MT24–O.5.5">
+<title>Seasonal Payroll</title>
+<script>try{const t=localStorage.getItem('payroll-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=t;}catch(e){}</script>
+<style>
+{{FONTS_CSS}}
+{{CSS}}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="topbar-in">
+  <div class="brand">
+    <svg class="emblem" viewBox="0 0 48 48" aria-hidden="true">
+      <rect width="48" height="48" rx="12" fill="var(--emblem)"/>
+      <g fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M15 11h13l6 6v20a1.5 1.5 0 0 1-1.5 1.5h-17A1.5 1.5 0 0 1 14 37V12.5A1.5 1.5 0 0 1 15 11z"/>
+        <path d="M28 11v6h6M19 24h10M19 29h10"/>
+      </g>
+      <circle cx="34" cy="35" r="5.5" fill="#d9b25c"/>
+      <path d="M31.6 35.2l1.7 1.6 3.1-3.3" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <div>
+      <div class="brand-latin" dir="ltr" id="brandName">Seasonal Payroll</div>
+      <div class="brand-ar">أوراق أجور العمال الموسميين</div>
+    </div>
+  </div>
+  <div class="top-actions">
+    <span id="folderChip" class="chip"><span class="dot"></span><span>لم يُربط مجلد العمل</span></span>
+    <button id="btnTheme" class="btn ghost theme-btn" title="الوضع الداكن / الفاتح" aria-label="تبديل الوضع الداكن">
+      <svg class="sun" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <svg class="moon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+    <button id="btnSettings" class="btn ghost" disabled>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+      الإعدادات
+    </button>
+  </div>
+</div></header>
+
+<nav class="nav disabled" id="nav">
+  <button class="on" data-view="new"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 11v6M9 14h6"/></svg>ملف جديد</button>
+  <button data-view="workers"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/></svg>العمال</button>
+  <button data-view="history"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16v4H4zM4 10h16v4H4zM4 16h16v4H4z"/></svg>سجل الملفات</button>
+</nav>
+
+<main>
+ <div class="view" id="viewNew">
+  <section class="card" id="cardFolder">
+    <div class="card-head"><div class="step">1</div><h2>مجلد العمل</h2><span class="sub">تُحفظ فيه الملفات وبيانات العمال على هذا الحاسوب وحده</span></div>
+    <div id="folderBody"></div>
+  </section>
+
+  <section class="card disabled" id="cardWorker">
+    <div class="card-head"><div class="step">2</div><h2>العامل</h2><span class="sub">اختر عاملًا مسجّلًا أو أضف عاملًا جديدًا</span></div>
+    <div class="seg" id="workerMode"><button class="on" data-mode="old">عامل مسجّل</button><button data-mode="new">عامل جديد</button></div>
+    <div id="workerOld"></div>
+    <div id="workerNew" hidden></div>
+  </section>
+
+  <section class="card disabled" id="cardMonths">
+    <div class="card-head"><div class="step">3</div><h2>أشهر العمل وعدد الأيام</h2><span class="sub">انقر الشهر لاختياره ثم اكتب عدد أيامه — الحد الأقصى <span id="maxDaysLbl">22</span> يومًا</span></div>
+    <div class="row">
+      <div class="yearbar"><button class="btn small" id="yPrev" aria-label="السنة السابقة">›</button><b id="yLbl"></b><button class="btn small" id="yNext" aria-label="السنة التالية">‹</button></div>
+      <span class="spacer"></span><span class="rate-note" id="rateNote"></span>
+    </div>
+    <div class="mgrid" id="mgrid"></div>
+  </section>
+
+  <section class="card disabled" id="cardLetter">
+    <div class="card-head"><div class="step">4</div><h2>رسالة الالتزام ورقم العامل</h2><span class="sub">التواريخ اقتراح فقط، عدّلها كما تشاء</span></div>
+    <div id="letterBody"></div>
+  </section>
+
+  <section class="card disabled" id="cardReview">
+    <div class="card-head"><div class="step">5</div><h2>المراجعة والإنشاء</h2><span class="sub">الحسابات تلقائية ودقيقة إلى السنتيم</span></div>
+    <div id="reviewBody"></div>
+  </section>
+ </div>
+
+ <div class="view" id="viewWorkers" hidden>
+  <section class="card">
+    <div class="card-head"><h2>العمال</h2><span class="sub">تعديل البيانات لا يغيّر الملفات القديمة</span>
+      <button class="btn small primary" id="btnAddWorker">إضافة عامل</button></div>
+    <label class="check" style="font-size:14px"><input type="checkbox" id="showArchived"> إظهار المؤرشَفين</label>
+    <div id="workersList"></div>
+  </section>
+ </div>
+
+ <div class="view" id="viewHistory" hidden>
+  <section class="card">
+    <div class="card-head"><h2>سجل الملفات</h2><span class="sub">كل ملف أُنشئ، مع إمكانية المعاينة وإعادة الحفظ والإلغاء</span>
+      <select id="histYear"></select></div>
+    <div id="historyBody"></div>
+  </section>
+ </div>
+</main>
+
+<footer><span>يعمل دون إنترنت · البيانات تبقى على هذا الحاسوب</span><span><span class="sig" dir="ltr">MT24–O.5.5</span> · <span dir="ltr">v1.1</span></span></footer>
+
+<dialog id="dlgWorker" class="small-dlg">
+  <div class="dlg-head"><h3 id="dwTitle">بيانات العامل</h3><span class="spacer"></span><button class="btn ghost small" data-close>إغلاق</button></div>
+  <div class="dlg-body" id="dwBody"></div>
+  <div class="dlg-foot"><button class="btn primary" id="dwSave">حفظ</button><button class="btn" id="dwArchive"></button><span class="spacer"></span><button class="btn ghost" data-close>إلغاء</button></div>
+</dialog>
+
+<dialog id="dlgSettings">
+  <div class="dlg-head"><h3>الإعدادات</h3><span class="spacer"></span><button class="btn ghost small" data-close>إغلاق</button></div>
+  <div class="tabs" id="setTabs">
+    <button class="on" data-tab="calc">الحساب</button>
+    <button data-tab="budget">الميزانية وGID</button>
+    <button data-tab="rcar">RCAR</button>
+    <button data-tab="org">الترويسة والرسالة</button>
+  </div>
+  <div class="dlg-body" id="setBody"></div>
+  <div class="dlg-foot">
+    <button class="btn primary" id="btnSaveSettings">حفظ</button>
+    <button class="btn" id="btnExportSettings">تصدير نسخة من الإعدادات</button>
+    <button class="btn" id="btnImportSettings">استيراد ملف إعدادات</button>
+    <span class="spacer"></span>
+    <button class="btn ghost" data-close>إلغاء</button>
+  </div>
+</dialog>
+
+<dialog id="dlgPreview">
+  <div class="dlg-head"><h3 id="pvTitle">معاينة</h3><span class="spacer"></span>
+    <div id="pvSwitch" class="row"></div>
+    <button class="btn ghost small" data-close>إغلاق</button></div>
+  <iframe class="preview-frame" id="pvFrame" title="preview"></iframe>
+</dialog>
+
+<dialog id="dlgGid" class="small-dlg" style="max-width:min(820px,96vw)">
+  <div class="dlg-head"><h3>بيانات الإدخال في GID</h3><span class="spacer"></span><button class="btn ghost small" data-close>إغلاق</button></div>
+  <div class="dlg-body" id="gidBody"></div>
+</dialog>
+
+<dialog id="dlgConfirm" class="small-dlg">
+  <div class="dlg-head"><h3 id="cfTitle">تأكيد</h3></div>
+  <div class="dlg-body" id="cfBody"></div>
+  <div class="dlg-foot"><button class="btn danger" id="cfYes">تأكيد</button><span class="spacer"></span><button class="btn ghost" data-close>تراجع</button></div>
+</dialog>
+
+<input id="settingsInput" type="file" accept=".json,application/json" hidden>
+<div class="toast" id="toast"></div>
+
+<script>{{PDFLIB}}</script>
+<script>{{FONTKIT}}</script>
+<script>const FONT_DATA = {{FONT_DATA}};
+const EXAMPLE_SETTINGS = {{EXAMPLE_SETTINGS}};</script>
+<script>{{CORE}}</script>
+<script>{{DOCS}}</script>
+<script>{{UI}}</script>
+</body>
+</html>

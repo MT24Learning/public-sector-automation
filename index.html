@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Public Sector Automation: payroll and invoicing tools for Moroccan local authorities</title>
+<meta name="description" content="Two offline tools built inside a Moroccan inter-municipal group: seasonal-worker payroll dossiers and monthly invoicing of member communes. About one working day of paperwork, now about ten minutes, exact to the centime.">
+<meta name="author" content="Mohammed Tahri">
+<meta property="og:title" content="Public Sector Automation">
+<meta property="og:description" content="A day of paperwork, done in ten minutes. Offline payroll and invoicing tools for Moroccan local authorities, exact to the centime.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mt24learning.github.io/public-sector-automation/">
+<meta property="og:image" content="https://mt24learning.github.io/public-sector-automation/apps/seasonal-payroll/docs/screenshots/03-review.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='none' stroke='%235B3B9E' stroke-width='3'/%3E%3Ccircle cx='16' cy='16' r='7.5' fill='%235B3B9E'/%3E%3C/svg%3E">
+<style>
+@font-face { font-family: 'Plex Sans'; font-weight: 400; font-display: swap; src: url(site/fonts/ibm-plex-sans-latin-400-normal.woff2) format('woff2'); }
+@font-face { font-family: 'Plex Sans'; font-weight: 500; font-display: swap; src: url(site/fonts/ibm-plex-sans-latin-500-normal.woff2) format('woff2'); }
+@font-face { font-family: 'Plex Sans'; font-weight: 600; font-display: swap; src: url(site/fonts/ibm-plex-sans-latin-600-normal.woff2) format('woff2'); }
+@font-face { font-family: 'Plex Condensed'; font-weight: 500; font-display: swap; src: url(site/fonts/ibm-plex-sans-condensed-latin-500-normal.woff2) format('woff2'); }
+@font-face { font-family: 'Plex Condensed'; font-weight: 600; font-display: swap; src: url(site/fonts/ibm-plex-sans-condensed-latin-600-normal.woff2) format('woff2'); }
+@font-face { font-family: 'Plex Condensed'; font-weight: 700; font-display: swap; src: url(site/fonts/ibm-plex-sans-condensed-latin-700-normal.woff2) format('woff2'); }
+
+:root {
+  --paper: #f2f4f6;      /* the desk the documents sit on */
+  --sheet: #ffffff;      /* a printed document */
+  --ink: #18243a;        /* body text, primary buttons */
+  --ink-2: #4c5a6e;      /* secondary text */
+  --rule: #d5dbe3;       /* table rules and borders */
+  --stamp: #5b3b9e;      /* administrative stamp ink: used for the stamp and nothing loud elsewhere */
+  --payroll: #1d4f91;    /* the payroll app's own colour */
+  --invoicing: #0c6b4e;  /* the invoicing app's own colour */
+  --display: 'Plex Condensed', 'Arial Narrow', system-ui, sans-serif;
+  --text: 'Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 17px/1.6 var(--text); font-variant-numeric: tabular-nums; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--stamp); outline-offset: 3px; border-radius: 4px; }
+.wrap { width: min(1120px, 100% - 48px); margin-inline: auto; }
+
+/* top bar */
+.top { border-bottom: 1px solid var(--rule); background: var(--sheet); }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; min-height: 60px; gap: 16px; }
+.mark { display: flex; align-items: center; gap: 10px; font: 600 17px/1 var(--display); text-decoration: none; }
+.mark svg { flex: none; }
+.top nav { display: flex; gap: 22px; font-size: 15px; }
+.top nav a { text-decoration: none; color: var(--ink-2); }
+.top nav a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+
+/* hero */
+.hero { padding: 72px 0 88px; }
+.hero .wrap { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 56px; align-items: center; }
+.hero h1 { font: 600 clamp(44px, 6.2vw, 76px)/0.98 var(--display); letter-spacing: -0.015em; margin: 0 0 24px; max-width: 12ch; }
+.lead { font-size: 19px; color: var(--ink-2); max-width: 54ch; margin: 0 0 32px; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 10px; font: 600 16px/1 var(--text); text-decoration: none; border: 1.5px solid var(--ink); }
+.btn.solid { background: var(--ink); color: #fff; }
+.btn.solid:hover { background: #223252; }
+.btn.line { background: transparent; }
+.btn.line:hover { background: var(--sheet); }
+.fine { font-size: 14px; color: var(--ink-2); margin: 14px 0 0; }
+
+/* the document on the desk, with its stamp */
+.doc { position: relative; background: var(--sheet); border: 1px solid var(--rule); border-radius: 3px; padding: 26px 26px 30px;
+  box-shadow: 0 1px 0 var(--rule), 0 24px 48px -28px rgba(24, 36, 58, .35); transform: rotate(1.2deg); font-size: 11px; line-height: 1.45; }
+.doc .lh { font-weight: 600; text-align: center; width: max-content; color: #2b3647; }
+.doc h2 { font: 600 13px/1.3 var(--text); text-align: center; margin: 18px 0 14px; }
+.doc table { width: 100%; border-collapse: collapse; }
+.doc th, .doc td { border: 1px solid var(--rule); padding: 5px 6px; text-align: right; }
+.doc th { background: #eef1f5; font-weight: 600; text-align: center; }
+.doc td:first-child { text-align: left; }
+.doc tfoot td { font-weight: 600; }
+.doc .sig { margin: 22px 0 0; padding-right: 8px; text-align: right; color: #2b3647; font-weight: 600; min-height: 150px; }
+.stamp { position: absolute; right: 34px; bottom: 22px; width: 150px; height: 150px; border-radius: 50%; display: grid; place-items: center; text-align: center;
+  color: var(--stamp); border: 3px solid currentColor; box-shadow: inset 0 0 0 6px var(--sheet), inset 0 0 0 7.5px currentColor; transform: rotate(-9deg); opacity: .88;
+  mix-blend-mode: multiply; animation: press .5s cubic-bezier(.2, .9, .3, 1.15) .35s both; }
+.stamp b { display: block; font: 700 22px/1 var(--display); text-transform: uppercase; letter-spacing: .05em; }
+.stamp span { display: block; font: 600 10.5px/1.25 var(--text); text-transform: uppercase; letter-spacing: .08em; max-width: 12ch; margin: 6px auto 0; }
+.stamp i { display: block; font: 500 10px/1 var(--text); font-style: normal; margin-top: 7px; }
+@keyframes press { from { transform: rotate(-16deg) scale(1.45); opacity: 0; } 60% { opacity: .95; } to { transform: rotate(-9deg) scale(1); opacity: .88; } }
+@media (prefers-reduced-motion: reduce) { .stamp { animation: none; } }
+
+/* sections */
+section.band { padding: 88px 0; border-top: 1px solid var(--rule); }
+.band h2 { font: 600 clamp(32px, 3.6vw, 44px)/1.05 var(--display); letter-spacing: -0.01em; margin: 0 0 14px; max-width: 22ch; }
+.band .intro { color: var(--ink-2); max-width: 62ch; margin: 0 0 44px; }
+
+/* the two tools, each presented as its own document */
+.tools { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; }
+.tool { background: var(--sheet); border: 1px solid var(--rule); border-top: 6px solid var(--c); border-radius: 4px; padding: 30px 30px 26px; display: flex; flex-direction: column; }
+.tool.payroll { --c: var(--payroll); }
+.tool.invoicing { --c: var(--invoicing); }
+.tool h3 { font: 600 30px/1.1 var(--display); margin: 0 0 8px; color: var(--c); }
+.tool > p { margin: 0 0 22px; color: var(--ink-2); }
+.facts { margin: 0 0 22px; border-top: 1px solid var(--rule); }
+.facts div { display: grid; grid-template-columns: 9.5em 1fr; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--rule); }
+.facts dt { color: var(--ink-2); font-size: 15px; }
+.facts dd { margin: 0; font-weight: 600; }
+.tool h4 { font: 600 15px/1.3 var(--text); margin: 0 0 8px; }
+.produces { margin: 0 0 24px; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
+.produces li { font-size: 14px; padding: 5px 10px; border: 1px solid var(--rule); border-radius: 6px; background: #f8f9fb; }
+.shot { display: block; border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; margin: 0 0 24px; }
+.shot img { display: block; width: 100%; height: auto; }
+.links { margin-top: auto; display: flex; flex-wrap: wrap; gap: 10px 20px; align-items: center; }
+.links .btn { min-height: 44px; border-color: var(--c); background: var(--c); color: #fff; }
+.links .btn:hover { filter: brightness(1.1); }
+.links a:not(.btn) { font-weight: 500; text-underline-offset: 4px; }
+
+/* worked example: a calculation strip */
+.example .wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 56px; align-items: start; }
+.calc { background: var(--sheet); border: 1px solid var(--rule); border-radius: 4px; padding: 10px 28px; margin: 0; }
+.calc div { display: flex; align-items: baseline; gap: 12px; padding: 13px 0; border-bottom: 1px dashed var(--rule); }
+.calc div:last-child { border-bottom: 0; }
+.calc dt { flex: 1; color: var(--ink-2); display: flex; align-items: baseline; gap: 10px; }
+.calc dt::after { content: ''; flex: 1; border-bottom: 1px dotted #b8c0cc; transform: translateY(-4px); }
+.calc dd { margin: 0; font: 600 21px/1 var(--display); white-space: nowrap; }
+.calc .note { font: 400 13px/1 var(--text); color: var(--stamp); margin-inline-start: 6px; }
+.calc .total dd { font-size: 25px; }
+
+/* principles: a plain definition list, no cards */
+.principles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 56px; margin: 0; }
+.principles div { padding: 22px 0; border-top: 1px solid var(--rule); }
+.principles dt { font: 600 22px/1.2 var(--display); margin-bottom: 6px; }
+.principles dd { margin: 0; color: var(--ink-2); max-width: 52ch; }
+
+footer { border-top: 1px solid var(--rule); background: var(--sheet); padding: 40px 0 48px; font-size: 15px; color: var(--ink-2); }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px; }
+footer p { margin: 0 0 6px; }
+footer strong { color: var(--ink); font-weight: 600; }
+footer nav { display: flex; gap: 20px; flex-wrap: wrap; }
+.sigmark { font: 600 15px/1 var(--display); letter-spacing: .02em; color: var(--ink); }
+
+@media (max-width: 900px) {
+  .hero { padding: 48px 0 64px; }
+  .hero .wrap, .example .wrap { grid-template-columns: 1fr; gap: 40px; }
+  .tools, .principles { grid-template-columns: 1fr; }
+  .doc { transform: none; }
+  section.band { padding: 64px 0; }
+  .top nav { display: none; }
+}
+@media (max-width: 480px) {
+  .wrap { width: min(1120px, 100% - 32px); }
+  .doc { padding: 18px 14px 28px; font-size: 10px; }
+  .stamp { width: 124px; height: 124px; right: 14px; bottom: 16px; }
+  .stamp b { font-size: 16px; }
+  .stamp span { font-size: 9px; }
+  .doc .sig { min-height: 130px; }
+  .facts div { grid-template-columns: 1fr; gap: 2px; }
+  .tool { padding: 24px 20px; }
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="./" aria-label="Public Sector Automation, home">
+      <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="none" stroke="#5B3B9E" stroke-width="3"/><circle cx="16" cy="16" r="7.5" fill="#5B3B9E"/></svg>
+      Public Sector Automation
+    </a>
+    <nav aria-label="Sections">
+      <a href="#tools">Tools</a>
+      <a href="#example">Worked example</a>
+      <a href="#principles">How they are built</a>
+      <a href="https://github.com/MT24Learning/public-sector-automation">Source code</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <h1>A day of paperwork, done in ten minutes.</h1>
+        <p class="lead">Two offline tools built inside a Moroccan inter-municipal group. They prepare seasonal workers' payroll dossiers and the monthly invoices sent to member communes. Every figure is exact to the centime, and every document is ready to sign.</p>
+        <div class="actions">
+          <a class="btn solid" href="apps/seasonal-payroll/dist/Seasonal-Payroll.html?demo">Try the payroll demo</a>
+          <a class="btn line" href="apps/municipal-invoicing/dist/Municipal-Invoicing.html?demo">Try the invoicing demo</a>
+        </div>
+        <p class="fine">The demos run in desktop Chrome or Edge, use fictitious data and keep it inside the browser tab.</p>
+      </div>
+      <figure class="doc" aria-label="Extract of a generated statement of amounts due, with fictitious figures, stamped approved on first submission" style="margin:0">
+        <div class="lh">ROYAUME DU MAROC<br>GROUPEMENT DES COMMUNES « EXEMPLE »</div>
+        <h2>État des sommes dues, main-d'œuvre occasionnelle</h2>
+        <table>
+          <thead><tr><th>Période</th><th>Jours</th><th>Brut</th><th>RCAR 6 %</th><th>Net à payer</th></tr></thead>
+          <tbody>
+            <tr><td>Octobre 2026</td><td>2</td><td>286,72</td><td>17,20</td><td>269,52</td></tr>
+            <tr><td>Novembre 2026</td><td>22</td><td>3 153,92</td><td>189,23</td><td>2 964,69</td></tr>
+            <tr><td>Décembre 2026</td><td>22</td><td>3 153,92</td><td>189,23</td><td>2 964,69</td></tr>
+          </tbody>
+          <tfoot><tr><td>Total</td><td>46</td><td>6 594,56</td><td>395,66</td><td>6 198,90</td></tr></tfoot>
+        </table>
+        <p class="sig">Ville, le : ..................<br>Le Président</p>
+        <div class="stamp" aria-hidden="true"><div><b>Approved</b><span>on first submission</span><i>December 2026</i></div></div>
+      </figure>
+    </div>
+  </section>
+
+  <section class="band" id="tools">
+    <div class="wrap">
+      <h2>Two tools, in daily use</h2>
+      <p class="intro">Each one replaced a task that was typed by hand every month, with a real risk of a centime slipping and the file coming back from the Treasury. Both run from a USB stick, with no installation and no server.</p>
+      <div class="tools">
+        <article class="tool payroll">
+          <h3>Seasonal Payroll</h3>
+          <p>Prepares a seasonal worker's complete payment dossier from three inputs: the worker, the months worked and the days in each month.</p>
+          <dl class="facts">
+            <div><dt>Before</dt><dd>About one working day per dossier</dd></div>
+            <div><dt>Now</dt><dd>About 10 minutes, printing included</dd></div>
+            <div><dt>Treasury review</dt><dd>Approved on first submission</dd></div>
+          </dl>
+          <h4>What it produces</h4>
+          <ul class="produces">
+            <li>Engagement letter</li><li>Statement of amounts due</li><li>RCAR contributions</li><li>RCAR VR1 transfer form</li><li>GID entry sheet</li>
+          </ul>
+          <a class="shot" href="apps/seasonal-payroll/docs/screenshots/03-review.png"><img src="apps/seasonal-payroll/docs/screenshots/03-review.png" alt="Payroll review step: one row per month with gross pay, employee and employer RCAR shares and net pay, followed by the checks that passed" width="1776" height="819" loading="lazy"></a>
+          <div class="links">
+            <a class="btn" href="apps/seasonal-payroll/dist/Seasonal-Payroll.html?demo">Try the demo</a>
+            <a href="apps/seasonal-payroll/samples/Sample-Complete-Dossier.pdf">Sample dossier (PDF)</a>
+            <a href="https://github.com/MT24Learning/public-sector-automation/tree/main/apps/seasonal-payroll">Read the code</a>
+          </div>
+        </article>
+        <article class="tool invoicing">
+          <h3>Municipal Invoicing</h3>
+          <p>Reads the operator's monthly tonnage workbook, checks it against its own totals and writes the statements and invoices for every member commune.</p>
+          <dl class="facts">
+            <div><dt>Before</dt><dd>About one working day per month</dd></div>
+            <div><dt>Now</dt><dd>About 10 minutes, printing included</dd></div>
+            <div><dt>Scope</dt><dd>16 communes, in Arabic and French</dd></div>
+          </dl>
+          <h4>What it produces</h4>
+          <ul class="produces">
+            <li>Arabic statements</li><li>French invoices</li><li>Monthly and annual summaries</li><li>Cumulative invoices</li><li>Payment tracking</li>
+          </ul>
+          <a class="shot" href="apps/municipal-invoicing/docs/screenshots/02-review.png"><img src="apps/municipal-invoicing/docs/screenshots/02-review.png" alt="Invoicing review step: weight, tonnage, amounts before and after VAT and amount due for each commune" width="1776" height="819" loading="lazy"></a>
+          <div class="links">
+            <a class="btn" href="apps/municipal-invoicing/dist/Municipal-Invoicing.html?demo">Try the demo</a>
+            <a href="apps/municipal-invoicing/samples/Sample-Invoice-FR.pdf">Sample invoice (PDF)</a>
+            <a href="https://github.com/MT24Learning/public-sector-automation/tree/main/apps/municipal-invoicing">Read the code</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band example" id="example">
+    <div class="wrap">
+      <div>
+        <h2>One month of pay, line by line</h2>
+        <p class="intro" style="margin-bottom:0">The rules come from the Treasury, and the app follows them to the letter. The employee's pension share is truncated, never rounded up. Every total is a sum of the lines above it, so rows and columns always agree. This is the calculation behind one full month for one worker.</p>
+      </div>
+      <dl class="calc">
+        <div><dt>22 days × 8 hours</dt><dd>176 h</dd></div>
+        <div><dt>176 h × 17,92 DH, gross pay</dt><dd>3 153,92</dd></div>
+        <div><dt>Employee RCAR share, 6 %<span class="note">189,2352 truncated</span></dt><dd>189,23</dd></div>
+        <div class="total"><dt>Net to pay</dt><dd>2 964,69</dd></div>
+        <div><dt>Employer RCAR share, 2 × 189,23</dt><dd>378,46</dd></div>
+        <div><dt>RCAR transfer on the VR1 form</dt><dd>567,69</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="band" id="principles">
+    <div class="wrap">
+      <h2>How they are built</h2>
+      <p class="intro">Small, plain and checkable: tools an administration can trust with real money.</p>
+      <dl class="principles">
+        <div><dt>Offline and private</dt><dd>No server and no network calls. Worker and commune data stay in a folder on the user's own computer. Organisation details live in a settings file that never enters this repository.</dd></div>
+        <div><dt>Exact arithmetic</dt><dd>Integer centimes throughout. Shares are truncated or rounded exactly as the rules require, and every table cross-foots.</dd></div>
+        <div><dt>One file, no installation</dt><dd>Each tool is a single HTML file with its libraries and fonts inside. It runs from a USB stick in Chrome on Windows.</dd></div>
+        <div><dt>Checked before it is printed</dt><dd>Input workbooks are reconciled against their own totals, mistyped bank account numbers are caught by their check key, and months already paid are locked.</dd></div>
+      </dl>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <p><strong>Built by Mohammed Tahri</strong>, budget and financial operations officer, as part of MT24Learning.</p>
+      <p>Code under the MIT licence. All names and figures in the demos and samples are fictitious.</p>
+      <p class="sigmark">MT24–O.5.5</p>
+    </div>
+    <nav aria-label="Elsewhere">
+      <a href="https://www.linkedin.com/in/mohammed-tahri24">LinkedIn</a>
+      <a href="https://github.com/MT24Learning">GitHub</a>
+      <a href="https://github.com/MT24Learning/public-sector-automation">Source code</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
