@@ -1,17 +1,47 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Public Sector Automation: payroll and invoicing tools for Moroccan local authorities</title>
 <meta name="description" content="Two offline tools built inside a Moroccan inter-municipal group: seasonal-worker payroll dossiers and monthly invoicing of member communes. About one working day of paperwork, now about ten minutes, exact to the centime.">
 <meta name="author" content="Mohammed Tahri">
-<meta property="og:title" content="Public Sector Automation">
-<meta property="og:description" content="A day of paperwork, done in ten minutes. Offline payroll and invoicing tools for Moroccan local authorities, exact to the centime.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f2f4f6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e1522" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://mt24learning.github.io/public-sector-automation/">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="Public Sector Automation">
+<meta property="og:title" content="A day of paperwork, done in ten minutes">
+<meta property="og:description" content="Offline payroll and invoicing tools for Moroccan local authorities, exact to the centime. Live demos with fictitious data.">
 <meta property="og:url" content="https://mt24learning.github.io/public-sector-automation/">
-<meta property="og:image" content="https://mt24learning.github.io/public-sector-automation/apps/seasonal-payroll/docs/screenshots/03-review.png">
+<meta property="og:image" content="https://mt24learning.github.io/public-sector-automation/site/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='none' stroke='%235B3B9E' stroke-width='3'/%3E%3Ccircle cx='16' cy='16' r='7.5' fill='%235B3B9E'/%3E%3C/svg%3E">
+<script>
+  // Theme before first paint: the visitor's saved choice, otherwise the system setting.
+  (function () {
+    var t = 'light';
+    try { t = localStorage.getItem('psa-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); } catch (e) {}
+    document.documentElement.setAttribute('data-theme', t);
+  })();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CreativeWork",
+  "name": "Public Sector Automation",
+  "url": "https://mt24learning.github.io/public-sector-automation/",
+  "author": { "@type": "Person", "name": "Mohammed Tahri", "url": "https://www.linkedin.com/in/mohammed-tahri24" },
+  "license": "https://opensource.org/licenses/MIT",
+  "hasPart": [
+    { "@type": "SoftwareApplication", "name": "Seasonal Payroll", "applicationCategory": "BusinessApplication", "operatingSystem": "Windows, Chrome", "offers": { "@type": "Offer", "price": "0" } },
+    { "@type": "SoftwareApplication", "name": "Municipal Invoicing", "applicationCategory": "BusinessApplication", "operatingSystem": "Windows, Chrome", "offers": { "@type": "Offer", "price": "0" } }
+  ]
+}
+</script>
 <style>
 @font-face { font-family: 'Plex Sans'; font-weight: 400; font-display: swap; src: url(site/fonts/ibm-plex-sans-latin-400-normal.woff2) format('woff2'); }
 @font-face { font-family: 'Plex Sans'; font-weight: 500; font-display: swap; src: url(site/fonts/ibm-plex-sans-latin-500-normal.woff2) format('woff2'); }
@@ -21,59 +51,87 @@
 @font-face { font-family: 'Plex Condensed'; font-weight: 700; font-display: swap; src: url(site/fonts/ibm-plex-sans-condensed-latin-700-normal.woff2) format('woff2'); }
 
 :root {
-  --paper: #f2f4f6;      /* the desk the documents sit on */
-  --sheet: #ffffff;      /* a printed document */
-  --ink: #18243a;        /* body text, primary buttons */
-  --ink-2: #4c5a6e;      /* secondary text */
-  --rule: #d5dbe3;       /* table rules and borders */
-  --stamp: #5b3b9e;      /* administrative stamp ink: used for the stamp and nothing loud elsewhere */
-  --payroll: #1d4f91;    /* the payroll app's own colour */
-  --invoicing: #0c6b4e;  /* the invoicing app's own colour */
+  --desk: #f2f4f6;        /* the surface the documents sit on */
+  --sheet: #ffffff;       /* cards and bars */
+  --sheet-2: #f8f9fb;     /* chips, quiet fills */
+  --ink: #18243a;         /* text, primary buttons */
+  --ink-2: #4c5a6e;       /* secondary text */
+  --rule: #d5dbe3;        /* rules and borders */
+  --accent: #5b3b9e;      /* administrative stamp ink: focus, step numbers, notes */
+  --payroll: #1d4f91;     /* the payroll app's own colour */
+  --invoicing: #0c6b4e;   /* the invoicing app's own colour */
+  --on-solid: #ffffff;
+  --shadow: 0 24px 48px -28px rgba(24, 36, 58, .35);
   --display: 'Plex Condensed', 'Arial Narrow', system-ui, sans-serif;
   --text: 'Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color-scheme: light;
+}
+[data-theme="dark"] {
+  --desk: #0e1522;
+  --sheet: #151f30;
+  --sheet-2: #1b2639;
+  --ink: #e7ecf3;
+  --ink-2: #a3afc0;
+  --rule: #2a374d;
+  --accent: #b7a2f2;
+  --payroll: #7aaaf0;
+  --invoicing: #4fc296;
+  --on-solid: #0e1522;
+  --shadow: 0 28px 56px -26px rgba(0, 0, 0, .7);
+  color-scheme: dark;
 }
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: var(--paper); color: var(--ink); font: 400 17px/1.6 var(--text); font-variant-numeric: tabular-nums; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 76px; }
+body { margin: 0; background: var(--desk); color: var(--ink); font: 400 17px/1.6 var(--text); font-variant-numeric: tabular-nums; }
 a { color: inherit; }
-:focus-visible { outline: 3px solid var(--stamp); outline-offset: 3px; border-radius: 4px; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
 .wrap { width: min(1120px, 100% - 48px); margin-inline: auto; }
+.skip { position: absolute; left: 16px; top: -60px; z-index: 30; background: var(--ink); color: var(--on-solid); padding: 10px 16px; border-radius: 8px; text-decoration: none; }
+.skip:focus { top: 12px; }
+[data-theme="dark"] .light-only, [data-theme="light"] .dark-only { display: none !important; }
 
 /* top bar */
-.top { border-bottom: 1px solid var(--rule); background: var(--sheet); }
-.top .wrap { display: flex; align-items: center; justify-content: space-between; min-height: 60px; gap: 16px; }
-.mark { display: flex; align-items: center; gap: 10px; font: 600 17px/1 var(--display); text-decoration: none; }
+.top { position: sticky; top: 0; z-index: 20; border-bottom: 1px solid var(--rule); background: color-mix(in srgb, var(--sheet) 88%, transparent); backdrop-filter: saturate(1.4) blur(10px); -webkit-backdrop-filter: saturate(1.4) blur(10px); }
+.top .wrap { display: flex; align-items: center; gap: 28px; min-height: 64px; }
+.mark { display: flex; align-items: center; gap: 10px; font: 600 18px/1 var(--display); text-decoration: none; margin-inline-end: auto; }
 .mark svg { flex: none; }
-.top nav { display: flex; gap: 22px; font-size: 15px; }
+.mark circle { stroke: var(--accent); }
+.mark circle + circle { fill: var(--accent); }
+.top nav { display: flex; gap: 24px; font-size: 15px; }
 .top nav a { text-decoration: none; color: var(--ink-2); }
-.top nav a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+.top nav a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 5px; }
+.theme { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 10px; border: 1px solid var(--rule); background: var(--sheet); color: var(--ink); cursor: pointer; }
+.theme:hover { border-color: var(--ink-2); }
+.theme svg { width: 19px; height: 19px; }
 
 /* hero */
-.hero { padding: 72px 0 88px; }
-.hero .wrap { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 56px; align-items: center; }
-.hero h1 { font: 600 clamp(44px, 6.2vw, 76px)/0.98 var(--display); letter-spacing: -0.015em; margin: 0 0 24px; max-width: 12ch; }
-.lead { font-size: 19px; color: var(--ink-2); max-width: 54ch; margin: 0 0 32px; }
+.hero { padding: 80px 0 96px; }
+.hero .wrap { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 64px; align-items: center; }
+.hero h1 { font: 600 clamp(46px, 6.2vw, 78px)/0.97 var(--display); letter-spacing: -0.015em; margin: 0 0 26px; max-width: 12ch; }
+.lead { font-size: 19.5px; color: var(--ink-2); max-width: 54ch; margin: 0 0 34px; }
 .actions { display: flex; flex-wrap: wrap; gap: 12px; }
-.btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 10px; font: 600 16px/1 var(--text); text-decoration: none; border: 1.5px solid var(--ink); }
-.btn.solid { background: var(--ink); color: #fff; }
-.btn.solid:hover { background: #223252; }
-.btn.line { background: transparent; }
+.btn { display: inline-flex; align-items: center; min-height: 50px; padding: 0 24px; border-radius: 10px; font: 600 16px/1 var(--text); text-decoration: none; border: 1.5px solid var(--ink); }
+.btn.solid { background: var(--ink); color: var(--on-solid); }
+.btn.solid:hover { opacity: .9; }
 .btn.line:hover { background: var(--sheet); }
-.fine { font-size: 14px; color: var(--ink-2); margin: 14px 0 0; }
+.fine { font-size: 14px; color: var(--ink-2); margin: 16px 0 0; max-width: 60ch; }
+.inuse { display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 500; margin: 0 0 22px; color: var(--ink-2); }
+.inuse::before { content: ''; width: 9px; height: 9px; border-radius: 50%; background: #2fa36b; box-shadow: 0 0 0 4px color-mix(in srgb, #2fa36b 22%, transparent); }
 
-/* the document on the desk, with its stamp */
-.doc { position: relative; background: var(--sheet); border: 1px solid var(--rule); border-radius: 3px; padding: 26px 26px 30px;
-  box-shadow: 0 1px 0 var(--rule), 0 24px 48px -28px rgba(24, 36, 58, .35); transform: rotate(1.2deg); font-size: 11px; line-height: 1.45; }
-.doc .lh { font-weight: 600; text-align: center; width: max-content; color: #2b3647; }
+/* the printed document on the desk: it stays paper-white in both themes */
+.doc { --p-ink: #18243a; --p-ink-2: #2b3647; --p-rule: #d5dbe3; --p-head: #eef1f5; --stamp: #5b3b9e;
+  position: relative; margin: 0; background: #fff; color: var(--p-ink); border: 1px solid var(--p-rule); border-radius: 3px; padding: 28px 28px 30px;
+  box-shadow: 0 1px 0 var(--p-rule), var(--shadow); transform: rotate(1.2deg); font-size: 11px; line-height: 1.45; }
+.doc .lh { font-weight: 600; text-align: center; width: max-content; color: var(--p-ink-2); }
 .doc h2 { font: 600 13px/1.3 var(--text); text-align: center; margin: 18px 0 14px; }
 .doc table { width: 100%; border-collapse: collapse; }
-.doc th, .doc td { border: 1px solid var(--rule); padding: 5px 6px; text-align: right; }
-.doc th { background: #eef1f5; font-weight: 600; text-align: center; }
+.doc th, .doc td { border: 1px solid var(--p-rule); padding: 5px 6px; text-align: right; }
+.doc th { background: var(--p-head); font-weight: 600; text-align: center; }
 .doc td:first-child { text-align: left; }
 .doc tfoot td { font-weight: 600; }
-.doc .sig { margin: 22px 0 0; padding-right: 8px; text-align: right; color: #2b3647; font-weight: 600; min-height: 150px; }
+.doc .sig { margin: 22px 0 0; padding-right: 8px; text-align: right; color: var(--p-ink-2); font-weight: 600; min-height: 150px; }
 .stamp { position: absolute; right: 34px; bottom: 22px; width: 150px; height: 150px; border-radius: 50%; display: grid; place-items: center; text-align: center;
-  color: var(--stamp); border: 3px solid currentColor; box-shadow: inset 0 0 0 6px var(--sheet), inset 0 0 0 7.5px currentColor; transform: rotate(-9deg); opacity: .88;
+  color: var(--stamp); border: 3px solid currentColor; box-shadow: inset 0 0 0 6px #fff, inset 0 0 0 7.5px currentColor; transform: rotate(-9deg); opacity: .88;
   mix-blend-mode: multiply; animation: press .5s cubic-bezier(.2, .9, .3, 1.15) .35s both; }
 .stamp b { display: block; font: 700 22px/1 var(--display); text-transform: uppercase; letter-spacing: .05em; }
 .stamp span { display: block; font: 600 10.5px/1.25 var(--text); text-transform: uppercase; letter-spacing: .08em; max-width: 12ch; margin: 6px auto 0; }
@@ -82,62 +140,79 @@ a { color: inherit; }
 @media (prefers-reduced-motion: reduce) { .stamp { animation: none; } }
 
 /* sections */
-section.band { padding: 88px 0; border-top: 1px solid var(--rule); }
-.band h2 { font: 600 clamp(32px, 3.6vw, 44px)/1.05 var(--display); letter-spacing: -0.01em; margin: 0 0 14px; max-width: 22ch; }
-.band .intro { color: var(--ink-2); max-width: 62ch; margin: 0 0 44px; }
+section.band { padding: 96px 0; border-top: 1px solid var(--rule); }
+.band h2 { font: 600 clamp(32px, 3.6vw, 46px)/1.05 var(--display); letter-spacing: -0.01em; margin: 0 0 14px; max-width: 22ch; }
+.band .intro { color: var(--ink-2); max-width: 62ch; margin: 0 0 48px; }
+
+/* how it works: a real sequence, so it is numbered */
+.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; counter-reset: step; border-top: 2px solid var(--ink); }
+.steps li { counter-increment: step; padding: 26px 32px 6px 0; }
+.steps li + li { padding-left: 32px; border-left: 1px solid var(--rule); }
+.steps li::before { content: counter(step); display: block; font: 700 46px/1 var(--display); color: var(--accent); margin-bottom: 14px; }
+.steps h3 { font: 600 23px/1.2 var(--display); margin: 0 0 8px; }
+.steps p { margin: 0; color: var(--ink-2); }
 
 /* the two tools, each presented as its own document */
 .tools { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; }
-.tool { background: var(--sheet); border: 1px solid var(--rule); border-top: 6px solid var(--c); border-radius: 4px; padding: 30px 30px 26px; display: flex; flex-direction: column; }
+.tool { background: var(--sheet); border: 1px solid var(--rule); border-top: 6px solid var(--c); border-radius: 4px; padding: 32px 32px 28px; display: flex; flex-direction: column; }
 .tool.payroll { --c: var(--payroll); }
 .tool.invoicing { --c: var(--invoicing); }
-.tool h3 { font: 600 30px/1.1 var(--display); margin: 0 0 8px; color: var(--c); }
-.tool > p { margin: 0 0 22px; color: var(--ink-2); }
-.facts { margin: 0 0 22px; border-top: 1px solid var(--rule); }
-.facts div { display: grid; grid-template-columns: 9.5em 1fr; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--rule); }
+.tool h3 { font: 600 32px/1.1 var(--display); margin: 0 0 8px; color: var(--c); }
+.tool > p { margin: 0 0 24px; color: var(--ink-2); }
+.facts { margin: 0 0 24px; border-top: 1px solid var(--rule); }
+.facts div { display: grid; grid-template-columns: 9.5em 1fr; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--rule); }
 .facts dt { color: var(--ink-2); font-size: 15px; }
 .facts dd { margin: 0; font-weight: 600; }
-.tool h4 { font: 600 15px/1.3 var(--text); margin: 0 0 8px; }
-.produces { margin: 0 0 24px; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
-.produces li { font-size: 14px; padding: 5px 10px; border: 1px solid var(--rule); border-radius: 6px; background: #f8f9fb; }
-.shot { display: block; border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; margin: 0 0 24px; }
+.tool h4 { font: 600 15px/1.3 var(--text); margin: 0 0 10px; }
+.produces { margin: 0 0 26px; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
+.produces li { font-size: 14px; padding: 5px 10px; border: 1px solid var(--rule); border-radius: 6px; background: var(--sheet-2); }
+.shot { margin: 0 0 26px; }
+.shot a { display: block; border: 1px solid var(--rule); border-radius: 8px; overflow: hidden; }
 .shot img { display: block; width: 100%; height: auto; }
-.links { margin-top: auto; display: flex; flex-wrap: wrap; gap: 10px 20px; align-items: center; }
-.links .btn { min-height: 44px; border-color: var(--c); background: var(--c); color: #fff; }
-.links .btn:hover { filter: brightness(1.1); }
+.shot figcaption { font-size: 13.5px; color: var(--ink-2); margin-top: 8px; }
+.links { margin-top: auto; display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center; }
+.links .btn { min-height: 46px; border-color: var(--c); background: var(--c); color: var(--on-solid); }
+.links .btn:hover { opacity: .9; }
 .links a:not(.btn) { font-weight: 500; text-underline-offset: 4px; }
 
 /* worked example: a calculation strip */
-.example .wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 56px; align-items: start; }
-.calc { background: var(--sheet); border: 1px solid var(--rule); border-radius: 4px; padding: 10px 28px; margin: 0; }
-.calc div { display: flex; align-items: baseline; gap: 12px; padding: 13px 0; border-bottom: 1px dashed var(--rule); }
+.example .wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 64px; align-items: start; }
+.calc { background: var(--sheet); border: 1px solid var(--rule); border-radius: 4px; padding: 10px 30px; margin: 0; }
+.calc div { display: flex; align-items: baseline; gap: 12px; padding: 14px 0; border-bottom: 1px dashed var(--rule); }
 .calc div:last-child { border-bottom: 0; }
 .calc dt { flex: 1; color: var(--ink-2); display: flex; align-items: baseline; gap: 10px; }
-.calc dt::after { content: ''; flex: 1; border-bottom: 1px dotted #b8c0cc; transform: translateY(-4px); }
-.calc dd { margin: 0; font: 600 21px/1 var(--display); white-space: nowrap; }
-.calc .note { font: 400 13px/1 var(--text); color: var(--stamp); margin-inline-start: 6px; }
-.calc .total dd { font-size: 25px; }
+.calc dt::after { content: ''; flex: 1; border-bottom: 1px dotted var(--rule); transform: translateY(-4px); }
+.calc dd { margin: 0; font: 600 22px/1 var(--display); white-space: nowrap; }
+.calc .note { font: 400 13px/1 var(--text); color: var(--accent); margin-inline-start: 6px; }
+.calc .total dd { font-size: 27px; }
+.calc .total dt { color: var(--ink); font-weight: 600; }
 
 /* principles: a plain definition list, no cards */
-.principles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 56px; margin: 0; }
-.principles div { padding: 22px 0; border-top: 1px solid var(--rule); }
-.principles dt { font: 600 22px/1.2 var(--display); margin-bottom: 6px; }
+.principles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 64px; margin: 0; }
+.principles div { padding: 24px 0; border-top: 1px solid var(--rule); }
+.principles dt { font: 600 23px/1.2 var(--display); margin-bottom: 6px; }
 .principles dd { margin: 0; color: var(--ink-2); max-width: 52ch; }
 
-footer { border-top: 1px solid var(--rule); background: var(--sheet); padding: 40px 0 48px; font-size: 15px; color: var(--ink-2); }
-footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px; }
-footer p { margin: 0 0 6px; }
-footer strong { color: var(--ink); font-weight: 600; }
-footer nav { display: flex; gap: 20px; flex-wrap: wrap; }
-.sigmark { font: 600 15px/1 var(--display); letter-spacing: .02em; color: var(--ink); }
+footer { border-top: 1px solid var(--rule); background: var(--sheet); padding: 48px 0 56px; font-size: 15px; color: var(--ink-2); }
+footer .wrap { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr); gap: 40px; }
+footer h2 { font: 600 15px/1.3 var(--text); color: var(--ink); margin: 0 0 12px; }
+footer p { margin: 0 0 8px; max-width: 48ch; }
+footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+footer a { text-underline-offset: 4px; }
+.sigmark { font: 600 16px/1 var(--display); letter-spacing: .02em; color: var(--ink); margin-top: 14px; }
 
-@media (max-width: 900px) {
-  .hero { padding: 48px 0 64px; }
-  .hero .wrap, .example .wrap { grid-template-columns: 1fr; gap: 40px; }
+@media (max-width: 960px) {
+  .hero { padding: 52px 0 68px; }
+  .hero .wrap, .example .wrap { grid-template-columns: 1fr; gap: 44px; }
   .tools, .principles { grid-template-columns: 1fr; }
+  .steps { grid-template-columns: 1fr; }
+  .steps li, .steps li + li { padding: 22px 0; border-left: 0; }
+  .steps li + li { border-top: 1px solid var(--rule); }
   .doc { transform: none; }
-  section.band { padding: 64px 0; }
+  section.band { padding: 68px 0; }
   .top nav { display: none; }
+  footer .wrap { grid-template-columns: 1fr 1fr; }
+  footer .about { grid-column: 1 / -1; }
 }
 @media (max-width: 480px) {
   .wrap { width: min(1120px, 100% - 32px); }
@@ -147,39 +222,45 @@ footer nav { display: flex; gap: 20px; flex-wrap: wrap; }
   .stamp span { font-size: 9px; }
   .doc .sig { min-height: 130px; }
   .facts div { grid-template-columns: 1fr; gap: 2px; }
-  .tool { padding: 24px 20px; }
+  .tool { padding: 26px 20px; }
 }
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <header class="top">
   <div class="wrap">
     <a class="mark" href="./" aria-label="Public Sector Automation, home">
-      <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="none" stroke="#5B3B9E" stroke-width="3"/><circle cx="16" cy="16" r="7.5" fill="#5B3B9E"/></svg>
+      <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="none" stroke-width="3"/><circle cx="16" cy="16" r="7.5"/></svg>
       Public Sector Automation
     </a>
     <nav aria-label="Sections">
+      <a href="#how">How it works</a>
       <a href="#tools">Tools</a>
       <a href="#example">Worked example</a>
-      <a href="#principles">How they are built</a>
       <a href="https://github.com/MT24Learning/public-sector-automation">Source code</a>
     </nav>
+    <button class="theme" id="theme" type="button" aria-label="Switch to dark theme">
+      <svg class="light-only" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <svg class="dark-only" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
   </div>
 </header>
 
-<main>
+<main id="main">
   <section class="hero">
     <div class="wrap">
       <div>
+        <p class="inuse">In daily use since December 2026</p>
         <h1>A day of paperwork, done in ten minutes.</h1>
         <p class="lead">Two offline tools built inside a Moroccan inter-municipal group. They prepare seasonal workers' payroll dossiers and the monthly invoices sent to member communes. Every figure is exact to the centime, and every document is ready to sign.</p>
         <div class="actions">
           <a class="btn solid" href="apps/seasonal-payroll/dist/Seasonal-Payroll.html?demo">Try the payroll demo</a>
           <a class="btn line" href="apps/municipal-invoicing/dist/Municipal-Invoicing.html?demo">Try the invoicing demo</a>
         </div>
-        <p class="fine">The demos run in desktop Chrome or Edge, use fictitious data and keep it inside the browser tab.</p>
+        <p class="fine">The demos run in desktop Chrome or Edge. They use fictitious data and keep it inside the browser tab.</p>
       </div>
-      <figure class="doc" aria-label="Extract of a generated statement of amounts due, with fictitious figures, stamped approved on first submission" style="margin:0">
+      <figure class="doc" aria-label="Extract of a generated statement of amounts due, with fictitious figures, stamped approved on first submission">
         <div class="lh">ROYAUME DU MAROC<br>GROUPEMENT DES COMMUNES « EXEMPLE »</div>
         <h2>État des sommes dues, main-d'œuvre occasionnelle</h2>
         <table>
@@ -194,6 +275,18 @@ footer nav { display: flex; gap: 20px; flex-wrap: wrap; }
         <p class="sig">Ville, le : ..................<br>Le Président</p>
         <div class="stamp" aria-hidden="true"><div><b>Approved</b><span>on first submission</span><i>December 2026</i></div></div>
       </figure>
+    </div>
+  </section>
+
+  <section class="band" id="how">
+    <div class="wrap">
+      <h2>From the inputs to documents ready to sign</h2>
+      <p class="intro">Both tools follow the same three steps. Nothing is retyped and nothing leaves the computer.</p>
+      <ol class="steps">
+        <li><h3>Enter what changes</h3><p>For payroll: the worker, the months worked and the days in each month. For invoicing: the operator's monthly tonnage workbook, dropped in as it is.</p></li>
+        <li><h3>Let the checks run</h3><p>Workbook totals are reconciled to the kilogram, bank account numbers are verified by their check key, and months already paid are locked.</p></li>
+        <li><h3>Print the dossier</h3><p>One click writes every PDF to the work folder, in Arabic and French, along with the exact amounts to enter in GID, the Treasury's expenditure system.</p></li>
+      </ol>
     </div>
   </section>
 
@@ -214,7 +307,13 @@ footer nav { display: flex; gap: 20px; flex-wrap: wrap; }
           <ul class="produces">
             <li>Engagement letter</li><li>Statement of amounts due</li><li>RCAR contributions</li><li>RCAR VR1 transfer form</li><li>GID entry sheet</li>
           </ul>
-          <a class="shot" href="apps/seasonal-payroll/docs/screenshots/03-review.png"><img src="apps/seasonal-payroll/docs/screenshots/03-review.png" alt="Payroll review step: one row per month with gross pay, employee and employer RCAR shares and net pay, followed by the checks that passed" width="1776" height="819" loading="lazy"></a>
+          <figure class="shot">
+            <a href="apps/seasonal-payroll/docs/screenshots/03-review.png">
+              <img class="light-only" src="apps/seasonal-payroll/docs/screenshots/03-review.png" alt="Payroll review step: one row per month with gross pay, employee and employer RCAR shares and net pay, followed by the checks that passed" width="1776" height="819" loading="lazy">
+              <img class="dark-only" src="apps/seasonal-payroll/docs/screenshots/03-review-dark.png" alt="Payroll review step in dark mode" width="1776" height="819" loading="lazy">
+            </a>
+            <figcaption>The review step: totals, checks and the net amount in words, before anything is printed.</figcaption>
+          </figure>
           <div class="links">
             <a class="btn" href="apps/seasonal-payroll/dist/Seasonal-Payroll.html?demo">Try the demo</a>
             <a href="apps/seasonal-payroll/samples/Sample-Complete-Dossier.pdf">Sample dossier (PDF)</a>
@@ -233,7 +332,13 @@ footer nav { display: flex; gap: 20px; flex-wrap: wrap; }
           <ul class="produces">
             <li>Arabic statements</li><li>French invoices</li><li>Monthly and annual summaries</li><li>Cumulative invoices</li><li>Payment tracking</li>
           </ul>
-          <a class="shot" href="apps/municipal-invoicing/docs/screenshots/02-review.png"><img src="apps/municipal-invoicing/docs/screenshots/02-review.png" alt="Invoicing review step: weight, tonnage, amounts before and after VAT and amount due for each commune" width="1776" height="819" loading="lazy"></a>
+          <figure class="shot">
+            <a href="apps/municipal-invoicing/docs/screenshots/02-review.png">
+              <img class="light-only" src="apps/municipal-invoicing/docs/screenshots/02-review.png" alt="Invoicing review step: weight, tonnage, amounts before and after VAT and amount due for each commune" width="1776" height="801" loading="lazy">
+              <img class="dark-only" src="apps/municipal-invoicing/docs/screenshots/02-review-dark.png" alt="Invoicing review step in dark mode" width="1776" height="801" loading="lazy">
+            </a>
+            <figcaption>One line per commune, from kilograms to the amount due, with the communes that also get a French invoice ticked.</figcaption>
+          </figure>
           <div class="links">
             <a class="btn" href="apps/municipal-invoicing/dist/Municipal-Invoicing.html?demo">Try the demo</a>
             <a href="apps/municipal-invoicing/samples/Sample-Invoice-FR.pdf">Sample invoice (PDF)</a>
@@ -267,9 +372,9 @@ footer nav { display: flex; gap: 20px; flex-wrap: wrap; }
       <p class="intro">Small, plain and checkable: tools an administration can trust with real money.</p>
       <dl class="principles">
         <div><dt>Offline and private</dt><dd>No server and no network calls. Worker and commune data stay in a folder on the user's own computer. Organisation details live in a settings file that never enters this repository.</dd></div>
-        <div><dt>Exact arithmetic</dt><dd>Integer centimes throughout. Shares are truncated or rounded exactly as the rules require, and every table cross-foots.</dd></div>
+        <div><dt>Exact arithmetic</dt><dd>Integer centimes throughout. Shares are truncated or rounded exactly as the rules require, every table cross-foots, and the calculation engines are covered by automated tests.</dd></div>
         <div><dt>One file, no installation</dt><dd>Each tool is a single HTML file with its libraries and fonts inside. It runs from a USB stick in Chrome on Windows.</dd></div>
-        <div><dt>Checked before it is printed</dt><dd>Input workbooks are reconciled against their own totals, mistyped bank account numbers are caught by their check key, and months already paid are locked.</dd></div>
+        <div><dt>Arabic and French, properly typeset</dt><dd>Arabic statements are shaped and ordered right to left inside the PDFs, and French documents follow the administration's own wording and layout.</dd></div>
       </dl>
     </div>
   </section>
@@ -277,17 +382,50 @@ footer nav { display: flex; gap: 20px; flex-wrap: wrap; }
 
 <footer>
   <div class="wrap">
-    <div>
-      <p><strong>Built by Mohammed Tahri</strong>, budget and financial operations officer, as part of MT24Learning.</p>
+    <div class="about">
+      <h2>About</h2>
+      <p>Built by Mohammed Tahri, budget and financial operations officer at a Moroccan inter-municipal group, as part of MT24Learning.</p>
       <p>Code under the MIT licence. All names and figures in the demos and samples are fictitious.</p>
       <p class="sigmark">MT24–O.5.5</p>
     </div>
-    <nav aria-label="Elsewhere">
-      <a href="https://www.linkedin.com/in/mohammed-tahri24">LinkedIn</a>
-      <a href="https://github.com/MT24Learning">GitHub</a>
-      <a href="https://github.com/MT24Learning/public-sector-automation">Source code</a>
-    </nav>
+    <div>
+      <h2>Project</h2>
+      <ul>
+        <li><a href="apps/seasonal-payroll/dist/Seasonal-Payroll.html?demo">Payroll demo</a></li>
+        <li><a href="apps/municipal-invoicing/dist/Municipal-Invoicing.html?demo">Invoicing demo</a></li>
+        <li><a href="https://github.com/MT24Learning/public-sector-automation">Source code</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Author</h2>
+      <ul>
+        <li><a href="https://www.linkedin.com/in/mohammed-tahri24">LinkedIn</a></li>
+        <li><a href="https://github.com/MT24Learning">GitHub</a></li>
+      </ul>
+    </div>
   </div>
 </footer>
+
+<script>
+  (function () {
+    var root = document.documentElement, btn = document.getElementById('theme');
+    function sync() {
+      var dark = root.getAttribute('data-theme') === 'dark';
+      btn.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
+    }
+    btn.addEventListener('click', function () {
+      var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem('psa-theme', next); } catch (e) {}
+      sync();
+    });
+    try {
+      matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function (e) {
+        if (!localStorage.getItem('psa-theme')) { root.setAttribute('data-theme', e.matches ? 'dark' : 'light'); sync(); }
+      });
+    } catch (e) {}
+    sync();
+  })();
+</script>
 </body>
 </html>
