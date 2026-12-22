@@ -90,6 +90,16 @@ a { color: inherit; }
 .skip:focus { top: 12px; }
 [data-theme="dark"] .light-only, [data-theme="light"] .dark-only { display: none !important; }
 
+/* MT24 Elenkosmos: the same line on every MT24 site; it scrolls away, so the sticky bar stays as it is */
+.elenkosmos { background: #0a1c3c; font-size: 14px; }
+.elenkosmos .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 24px; padding-block: 4px; }
+.elenkosmos ul { display: flex; flex-wrap: wrap; gap: 0 18px; margin: 0; padding: 0; list-style: none; }
+.elenkosmos a { display: block; padding: 5px 0; color: #c4d0e4; text-decoration: none; }
+.elenkosmos .house { color: #f4f8fc; font-weight: 700; }
+.elenkosmos a:hover { color: #f4f8fc; text-decoration: underline; text-underline-offset: 5px; }
+.elenkosmos a[aria-current] { color: #22e6d4; text-decoration: underline; text-underline-offset: 5px; }
+.elenkosmos :focus-visible { outline-color: #22e6d4; }
+
 /* top bar */
 .top { position: sticky; top: 0; z-index: 20; border-bottom: 1px solid var(--rule); background: color-mix(in srgb, var(--sheet) 88%, transparent); backdrop-filter: saturate(1.4) blur(10px); -webkit-backdrop-filter: saturate(1.4) blur(10px); }
 .top .wrap { display: flex; align-items: center; gap: 28px; min-height: 64px; }
@@ -228,6 +238,18 @@ footer a { text-underline-offset: 4px; }
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+<nav class="elenkosmos" aria-label="MT24 Elenkosmos">
+  <div class="wrap">
+    <a class="house" href="https://mt24elenkosmos.github.io/">MT24 Elenkosmos</a>
+    <ul>
+      <li><a href="https://mt24learning.github.io/knowledge-sprint-series/">Learning</a></li>
+      <li><a href="https://mt24learning.github.io/knowledge-sprint-series/lab/">Lab</a></li>
+      <li><a href="https://mt24elenkosmos.github.io/#apps" aria-current="true">Apps</a></li>
+      <li><a href="https://mt24elenkosmos.github.io/signature/">Signature</a></li>
+      <li><a href="https://mt24elenkosmos.github.io/ethos/">Ethos</a></li>
+    </ul>
+  </div>
+</nav>
 <header class="top">
   <div class="wrap">
     <a class="mark" href="./" aria-label="Public Sector Automation, home">
